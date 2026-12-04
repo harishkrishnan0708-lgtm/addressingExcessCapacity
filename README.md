@@ -73,4 +73,4 @@ Capacity utilization is the share of an industry's potential output that is actu
 
 ## Status
 
-In progress.
+Completed
