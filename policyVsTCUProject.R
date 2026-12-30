@@ -72,3 +72,19 @@ ggplot(data = episodeData, aes(x = monthsFromPolicy,
   theme_minimal() +
   theme(legend.position = "none",
         panel.grid = element_blank())
+
+# Average before and after each policy (the Results table in the README)
+episodeSummary <- episodeData |>
+  group_by(episode, period) |>
+  summarise(meanCU     = mean(semiCUR, na.rm = TRUE),
+            meanJobs   = mean(semiJobs, na.rm = TRUE),
+            meanLogOut = mean(logOut, na.rm = TRUE),
+            n = n(), .groups = "drop") |>
+  pivot_wider(names_from = period,
+              values_from = c(meanCU, meanJobs, meanLogOut, n)) |>
+  mutate(cuChangePts      = meanCU_After - meanCU_Before,
+         jobsPctChange    = 100 * (meanJobs_After / meanJobs_Before - 1),
+         # exp() because log changes only approximate percent changes when small
+         outputPctChange  = 100 * (exp(meanLogOut_After - meanLogOut_Before) - 1))
+
+print(episodeSummary, width = Inf)

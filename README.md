@@ -79,7 +79,7 @@ These are descriptive before-and-after comparisons, not estimates of what the po
 
 1. Install R and the tidyverse package.
 2. Download each FRED series above as a CSV and save it in the project folder. The capacity utilization file is saved as SemiConductorCU.csv; the others keep their FRED series names (FEDFUNDS.csv, IPG3344S.csv, CES3133440001.csv).
-3. Run the R script. It prints a summary of the cleaned data and draws the before-and-after graph.
+3. Run the R script. It prints a summary of the cleaned data, draws the before-and-after graph, and prints the before-and-after averages used in the Results table.
 
 ## Limitations
 
