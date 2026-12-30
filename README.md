@@ -49,6 +49,32 @@ Capacity utilization is the share of an industry's potential output that is actu
 4. Build an event window around each policy: 3 years before and 3 years after, with each month labeled by its distance from the policy start and as "Before" or "After."
 5. Plot capacity utilization for each episode in its own panel, with a dashed line at the policy start and separate trend lines fitted to the 12 months before and the 12 months after.
 
+## Results
+
+Average in the 3 years after each action compared with the 3 years before:
+
+| Episode | Capacity utilization, before → after (%) | Change (points) | Employment | Output |
+|---|---|---|---|---|
+| 1986 U.S.-Japan Agreement | 81.2 → 79.7 | -1.5 | -3.2%* | +43% |
+| 1993 anti-dumping duty on Korea | 80.6 → 86.8 | +6.2 | +2.3% | +95% |
+| 2003 countervailing duty on Hynix | 70.0 → 79.8 | +9.8 | -21.6% | +102% |
+| 2018 Section 301 tariffs | 74.6 → 80.0 | +5.4 | +1.3% | +19% |
+| 2025 Section 301 legacy chips** | 78.5 → 73.3 | -5.2 | -5.2% | +23% |
+
+Output changes are calculated from average log output and converted to percent.
+
+\* Employment data starts in January 1985, so the "before" average covers only 20 months.
+
+\** Only 8 months of "after" data (January to August 2026), so this row is preliminary.
+
+- Capacity utilization rose 5 to 10 points after 3 of the 4 episodes with a full 3 years of "after" data. The exception is the 1986 agreement.
+- After the 2003 Hynix duty, employment fell 21.6% while quality-adjusted output roughly doubled.
+- After the 2018 tariffs, capacity utilization fell during the first year. The higher average comes from a rise that began about two years later.
+
+These are descriptive before-and-after comparisons, not estimates of what the policies caused.
+
+![Capacity utilization before and after each trade-policy action](capacityUtilization.png)
+
 ## How to Run
 
 1. Install R and the tidyverse package.
@@ -69,7 +95,6 @@ Capacity utilization is the share of an industry's potential output that is actu
 - Add manufacturing-wide capacity utilization as a benchmark to separate policy effects from the business cycle.
 - Add semiconductor price data to measure the cost to U.S. chip buyers.
 - Add export data to measure effects on U.S. exports.
-- Report numeric before-and-after changes for each episode, not just graphs.
 
 ## Status
 
